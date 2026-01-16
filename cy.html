@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yang Chi | Marine Intelligence & UOWSN Researcher</title>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- 全局变量与重置 --- */
+        :root {
+            --bg-color: #000a12;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --modal-bg: rgba(10, 20, 30, 0.85);
+            --accent-cyan: #00f2ff;
+            --accent-green: #00ff9d;
+            --accent-purple: #bd00ff;
+            --text-primary: #ffffff;
+            --text-secondary: #b0c4de;
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- 动态背景 --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #001830 0%, #000a12 100%);
+        }
+
+        /* --- 导航栏 --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0, 10, 18, 0.7);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #fff; }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -5px; left: 0;
+            background-color: var(--accent-cyan);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- Hero 主页 --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .scroll-down {
+            margin-top: 50px;
+            animation: bounce 2s infinite;
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+        }
+
+        /* --- 通用 Section 样式 --- */
+        .section { padding: 100px 10%; }
+        
+        .section-header {
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #fff;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background: var(--accent-green);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        /* --- About / 个人简介 --- */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            flex-shrink: 0;
+        }
+
+        /* 科技感六边形头像 */
+        .profile-img-box {
+            width: 100%;
+            height: 100%;
+            background: #222;
+            /* 六边形裁剪 */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .profile-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-border {
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-green));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            z-index: 1;
+            animation: spinColor 4s linear infinite;
+        }
+
+        .about-text { flex: 1; }
+        .about-text h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--accent-cyan); }
+        .about-text p { margin-bottom: 15px; color: var(--text-secondary); text-align: justify; }
+        
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .stat-item h4 { font-size: 2rem; color: #fff; }
+        .stat-item span { font-size: 0.9rem; color: var(--accent-green); text-transform: uppercase; }
+
+        /* --- News Timeline / 时间轴 --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+            top: 0; bottom: 0; left: 20px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-dot {
+            width: 16px; height: 16px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            position: absolute;
+            left: 13px;
+            top: 15px;
+            z-index: 10;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-cyan);
+        }
+
+        /* --- Papers Grid / 论文展示 --- */
+        .paper-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .paper-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paper-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.05);
+        }
+
+        .card-image {
+            height: 200px;
+            background: #050505;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            opacity: 0.7; transition: 0.5s;
+        }
+        .paper-card:hover .card-image img { opacity: 1; transform: scale(1.05); }
+
+        .card-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        
+        .venue-tag {
+            font-size: 0.75rem;
+            color: var(--accent-green);
+            background: rgba(0, 255, 157, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .paper-title { font-size: 1.1rem; color: #fff; margin-bottom: 10px; font-weight: 600; }
+        .paper-author { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px; }
+        .btn-view {
+            margin-top: auto;
+            padding: 10px;
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            color: var(--accent-cyan);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .btn-view:hover { background: var(--accent-cyan); color: #000; }
+
+        /* --- Modal / 弹窗 --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-active { display: flex; opacity: 1; }
+
+        .modal-content {
+            background: #0f1620;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            border-radius: 16px;
+            border: 1px solid var(--accent-cyan);
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-active .modal-content { transform: scale(1); }
+
+        .close-btn {
+            position: absolute; top: 20px; right: 20px;
+            font-size: 1.5rem; color: #fff; cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-btn:hover { color: var(--accent-cyan); }
+
+        .modal-header h2 { color: #fff; margin-bottom: 10px; }
+        .modal-meta { color: var(--accent-green); margin-bottom: 20px; font-size: 0.9rem; }
+        .modal-body h4 { color: var(--accent-cyan); margin: 20px 0 10px; }
+        .modal-body p { color: var(--text-secondary); font-size: 0.95rem; text-align: justify; }
+        
+        .modal-img {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .action-btns { margin-top: 30px; display: flex; gap: 15px; }
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-pdf { background: var(--accent-cyan); color: #000; }
+        .btn-bib { background: transparent; border: 1px solid #fff; color: #fff; }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-container { flex-direction: column; text-align: center; }
+            .stats-row { justify-content: center; }
+            .modal-content { padding: 20px; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">YANG CHI</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#news">News</a>
+            <a href="#research">Research</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div style="color: var(--accent-green); letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 10px;">HELLO, WORLD. I AM</div>
+        <h1>YANG CHI</h1>
+        <p>Ph.D. Candidate @ Dalian University of Technology</p>
+        <p style="font-size: 1.1rem; max-width: 600px; margin-top: -20px;">
+            Pioneering the future of <b>Underwater Optical Wireless Networks (UOWSNs)</b> through Edge Computing, Interference Alignment, and Mobile Sensing.
+        </p>
+        <a href="#research" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2 class="section-title">Biography</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="about-container">
+            <div class="profile-frame">
+                <div class="profile-border"></div>
+                <div class="profile-img-box">
+                    <!-- 请替换这里为你的照片 -->
+                    <img src="images/profile_placeholder.jpg" alt="Yang Chi" onerror="this.src='https://via.placeholder.com/280x280/000/fff?text=Yang+Chi';">
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Exploring the Deep Blue with Light</h3>
+                <p>
+                    I am currently working toward the Ph.D. degree with the School of Software Technology, 
+                    <b>Dalian University of Technology (DUT)</b>, China. My research vision is to realize high-speed, 
+                    robust, and intelligent underwater communication networks.
+                </p>
+                <p>
+                    My research interests involve <b>Optical Wireless Communications (OWC)</b>, 
+                    <b>Underwater Optical Wireless Sensor Networks (UOWSNs)</b>, Edge Computing, 
+                    and Smartphone-based Mobile Sensing. I have authored several scientific papers in top journals 
+                    and conferences including <b>IEEE TMC</b>, <b>ACM IMWUT/UbiComp</b>, <b>INFOCOM</b>, and <b>ICDCS</b>.
+                </p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h4>5+</h4><span>Top Papers</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>3+</h4><span>Years Research</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>IMWUT</h4><span>Top Venue</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News / Timeline Section -->
+    <section id="news" class="section">
+        <div class="section-header">
+            <h2 class="section-title">Latest News</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="timeline">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Jan 2026 (Expected)</div>
+                <div class="timeline-content">
+                    <p>Paper "Adaptive Interference Alignment for UOWSNs" accepted by <b>IEEE Transactions on Mobile Computing (TMC)</b>.</p>
+                </div>
+            </div>
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Nov 2025</div>
+                <div class="timeline-content">
+                    <p>Paper "Edge Computing UOWSNs" accepted by <b>IEEE Transactions on Mobile Computing (TMC)</b>.</p>
+                </div>
+            </div>
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Sep 2025</div>
+                <div class="timeline-content">
+                    <p>Paper "IceSound: Acoustic-based Ice Thickness Sensing" accepted by <b>ACM IMWUT / UbiComp 2025</b>.</p>
+                </div>
+            </div>
+             <!-- Timeline Item 4 -->
+             <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Dec 2024</div>
+                <div class="timeline-content">
+                    <p>Paper "U-Flash" accepted by <b>ACM IMWUT / UbiComp 2024</b>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research / Papers Section -->
+    <section id="research" class="section">
+        <div class="section-header">
+            <h2 class="section-title">Selected Publications</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div class="paper-grid">
+            <!-- P1: Edge Computing -->
+            <div class="paper-card">
+                <div class="card-image">
+                    <!-- 请替换图片 -->
+                    <img src="images/p1_edge.png" alt="Edge Computing" onerror="this.src='https://via.placeholder.com/400x200/001f3f/00f2ff?text=Edge+Computing+Arch';">
+                </div>
+                <div class="card-content">
+                    <span class="venue-tag">IEEE TMC 2025</span>
+                    <div class="paper-title">Edge Computing Underwater Optical Wireless Sensor Networks</div>
+                    <div class="paper-author"><b>Yang Chi</b>, Chi Lin, Jing Deng, et al.</div>
+                    <button class="btn-view" onclick="openModal(0)">View Details</button>
+                </div>
+            </div>
+
+            <!-- P2: Interference Alignment -->
+            <div class="paper-card">
+                <div class="card-image">
+                    <img src="images/p2_interference.png" alt="Interference Alignment" onerror="this.src='https://via.placeholder.com/400x200/001f3f/00f2ff?text=Interference+Alignment';">
+                </div>
+                <div class="card-content">
+                    <span class="venue-tag">IEEE TMC 2026</span>
+                    <div class="paper-title">Adaptive Interference Alignment for UOWSNs</div>
+                    <div class="paper-author"><b>Yang Chi</b>, Chi Lin, Fengqi Li, et al.</div>
+                    <button class="btn-view" onclick="openModal(1)">View Details</button>
+                </div>
+            </div>
+
+            <!-- P3: U-Flash -->
+            <div class="paper-card">
+                <div class="card-image">
+                    <img src="images/p3_uflash.png" alt="U-Flash" onerror="this.src='https://via.placeholder.com/400x200/001f3f/00f2ff?text=U-Flash+System';">
+                </div>
+                <div class="card-content">
+                    <span class="venue-tag">ACM IMWUT 2024</span>
+                    <div class="paper-title">U-Flash: Improving Underwater Optical Communication by Scattering</div>
+                    <div class="paper-author"><b>Yang Chi</b>, Chi Lin, Jie Xiong, et al.</div>
+                    <button class="btn-view" onclick="openModal(2)">View Details</button>
+                </div>
+            </div>
+
+            <!-- P4: IceSound -->
+            <div class="paper-card">
+                <div class="card-image">
+                    <img src="images/p4_icesound.png" alt="IceSound" onerror="this.src='https://via.placeholder.com/400x200/001f3f/00f2ff?text=IceSound+App';">
+                </div>
+                <div class="card-content">
+                    <span class="venue-tag">ACM IMWUT 2025</span>
+                    <div class="paper-title">IceSound: Acoustic-based Ice Thickness Sensing with Smartphones</div>
+                    <div class="paper-author">Chi Lin, Yingqi Chen, Jie Xiong, <b>Yang Chi</b>, et al.</div>
+                    <button class="btn-view" onclick="openModal(3)">View Details</button>
+                </div>
+            </div>
+
+            <!-- P5: Flexible Topology -->
+            <div class="paper-card">
+                <div class="card-image">
+                    <img src="images/p5_topology.png" alt="Topology Control" onerror="this.src='https://via.placeholder.com/400x200/001f3f/00f2ff?text=Flexible+Topology';">
+                </div>
+                <div class="card-content">
+                    <span class="venue-tag">IEEE ICDCS 2023</span>
+                    <div class="paper-title">Flexible Topological Control for UOWSNs</div>
+                    <div class="paper-author"><b>Yang Chi</b>, Chi Lin, Yu Tian, et al.</div>
+                    <button class="btn-view" onclick="openModal(4)">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="text-align: center;">
+        <div class="section-header">
+            <h2 class="section-title">Contact</h2>
+            <div class="section-line" style="margin: 10px auto;"></div>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+            Open to collaborations and discussions on Underwater Networks & Mobile Computing.
+        </p>
+        <a href="mailto:chiyang@mail.dlut.edu.cn" style="font-size: 1.2rem; color: var(--accent-cyan); text-decoration: none;">
+            <i class="fas fa-envelope"></i> chiyang@mail.dlut.edu.cn
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Yang Chi. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Paper Details Modal -->
+    <div class="modal-overlay" id="paperModal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalBtn()">&times;</span>
+            <div class="modal-header">
+                <h2 id="m-title">Paper Title</h2>
+                <div class="modal-meta" id="m-venue">Venue | Date</div>
+            </div>
+            <img src="" alt="Detail" class="modal-img" id="m-img" style="display:none;">
+            <div class="modal-body">
+                <h4>Abstract</h4>
+                <p id="m-abstract">Abstract text goes here...</p>
+                
+                <h4>Key Contributions</h4>
+                <p id="m-contrib">Key points...</p>
+
+                <div class="action-btns">
+                    <a href="#" class="action-btn btn-pdf"><i class="fas fa-file-pdf"></i> Download PDF</a>
+                    <button class="action-btn btn-bib" onclick="alert('BibTeX copied to clipboard!')"><i class="fas fa-quote-right"></i> Copy BibTeX</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // 粒子背景配置
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00f2ff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#00f2ff", "opacity": 0.15, "width": 1 },
+                "move": { "enable": true, "speed": 1.5, "direction": "none", "random": false, "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } },
+                "modes": { "grab": { "distance": 140 } }
+            },
+            "retina_detect": true
+        });
+
+        // 论文数据源
+        const papers = [
+            {
+                title: "Edge Computing Underwater Optical Wireless Sensor Networks",
+                venue: "IEEE Transactions on Mobile Computing (TMC), Nov 2025",
+                img: "images/p1_edge.png",
+                abstract: "Underwater Optical Wireless Sensor Networks (UOWSNs) face significant challenges in real-time data transmission due to limited range and high latency (3-15s) when using traditional cloud solutions. This paper proposes a cloud-edge-end architecture tailored for UOWSNs. We utilize buoyant nodes as edge servers and develop the Dynamic Link-Stability-based Task Offloading (DLS-TOPS) algorithm and an Online Primal-Dual Task Offloading (OPD-TO) algorithm. Simulations and testbed experiments show a 50% reduction in task completion time.",
+                contrib: "1. First cloud-edge-end architecture for UOWSNs.<br>2. DLS-TOPS algorithm for maximizing resource profits.<br>3. Real-world testbed verification."
+            },
+            {
+                title: "Adaptive Interference Alignment for UOWSNs",
+                venue: "IEEE Transactions on Mobile Computing (TMC), Jan 2026",
+                img: "images/p2_interference.png",
+                abstract: "Mutual interference is a critical challenge in UOWSNs due to beam intersection and node mobility. This paper presents a framework with two key innovations: a Sparse Bayesian Learning-based Interference Detection (SBL-ID) algorithm for real-time identification, and an Adaptive Interference Alignment and Delay Compensation (AIADC) algorithm. Our approach reduces BER by 95% and improves throughput by 67% in dynamic environments.",
+                contrib: "1. Solves the NP-hard interference management problem with polynomial complexity.<br>2. SBL-ID for robust detection under ambient noise.<br>3. Validated in pool and lake experiments."
+            },
+            {
+                title: "U-Flash: Improving Underwater Optical Communication by Scattering Effect",
+                venue: "ACM IMWUT / UbiComp 2024",
+                img: "images/p3_uflash.png",
+                abstract: "We break the norm by pioneering the use of COTS smartphones for underwater optical communication. Contrary to prevalent belief, we discover that scattering can provide a positive gain. Based on this, we design U-Flash, encompassing a Fresnel lens plugin and a tailored encoding-decoding scheme. Achieves 9.8m communication distance in low light conditions.",
+                contrib: "1. First smartphone-based underwater optical comms.<br>2. Leverages Mie scattering to enhance signal reception.<br>3. Custom Fresnel lens plugin costing only $2.4."
+            },
+            {
+                title: "IceSound: Acoustic-based Ice Thickness Sensing with Smartphones",
+                venue: "ACM IMWUT / UbiComp 2025",
+                img: "images/p4_icesound.png",
+                abstract: "Accurate measurement of ice thickness is vital for safety. IceSound leverages smartphone acoustics (3-22 kHz chirp) to measure ice thickness. It tackles overlapping echoes in thin ice and weak bottom reflections in thick ice. Achieving a mean absolute error of only 0.3 cm for critical thickness ranges (10-15 cm).",
+                contrib: "1. Portable, cost-effective safety tool.<br>2. Solves overlapping echoes using frequency-domain analysis.<br>3. Temperature and orientation compensation algorithms."
+            },
+            {
+                title: "Flexible Topological Control for Underwater Optical Wireless Sensor Networks",
+                venue: "IEEE ICDCS 2023",
+                img: "images/p5_topology.png",
+                abstract: "Network topology in UOWSNs is highly dynamic due to water currents. We propose a Flexibility-based Evaluation Model (FEM) and a Deep Reinforcement Learning framework (FEM-DRL). This approach enables the network to maintain optimal topology against uncertainties, reducing construction time cost by 41.8%.",
+                contrib: "1. Defined 'Network Flexibility' for underwater environments.<br>2. FEM-DRL algorithm for adaptive topology optimization.<br>3. Verified in emergent event detection scenarios."
+            }
+        ];
+
+        // 弹窗逻辑
+        const modal = document.getElementById('paperModal');
+        const mTitle = document.getElementById('m-title');
+        const mVenue = document.getElementById('m-venue');
+        const mImg = document.getElementById('m-img');
+        const mAbstract = document.getElementById('m-abstract');
+        const mContrib = document.getElementById('m-contrib');
+
+        function openModal(index) {
+            const data = papers[index];
+            mTitle.innerText = data.title;
+            mVenue.innerText = data.venue;
+            mAbstract.innerText = data.abstract;
+            mContrib.innerHTML = data.contrib;
+            
+            // 如果你有上传对应图片，取消下面注释
+            // mImg.src = data.img; 
+            // mImg.style.display = 'block';
+
+            modal.classList.add('modal-active');
+            document.body.style.overflow = 'hidden'; // 禁止背景滚动
+        }
+
+        function closeModal(e) {
+            if (e.target === modal) closeModalBtn();
+        }
+
+        function closeModalBtn() {
+            modal.classList.remove('modal-active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
